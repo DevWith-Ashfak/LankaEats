@@ -1,0 +1,55 @@
+# =========================
+# Dependencies
+# =========================
+**/node_modules/
+
+# =========================
+# Logs
+# =========================
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Build / cache artifacts
+# =========================
+**/dist/
+**/build/
+**/.cache/
+**/.tmp/
+**/tmp/
+**/*.tsbuildinfo
+
+# =========================
+# OS / editor files
+# =========================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =========================
+# React Native / Expo
+# =========================
+LankaEats/.expo/
+LankaEats/web-build/
+LankaEats/.metro-health-check*
+LankaEats/android/.gradle/
+LankaEats/android/app/build/
+LankaEats/ios/Pods/
+LankaEats/ios/build/
+
+# =========================
+# Backend runtime files
+# =========================
+LankaEatsBackend/uploads/*
+!LankaEatsBackend/uploads/.gitkeep
