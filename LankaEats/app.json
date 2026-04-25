@@ -4,9 +4,9 @@
     "slug": "lankaeats",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "icon": "./assets/icon-v2.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "newArchEnabled": false,
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -14,14 +14,17 @@
     },
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "lk.lankaeats.app"
+      "bundleIdentifier": "com.lankaeats.app"
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#FFF8F0"
+        "foregroundImage": "./assets/adaptive-icon-v2.png",
+        "backgroundColor": "#79b8dc"
       },
-      "package": "lk.lankaeats.app"
+      "package": "com.lankaeats.app",
+      "permissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -35,6 +38,11 @@
           "cameraPermission": "LankaEats needs camera access to take food photos."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "2c8947cc-c813-4b64-881a-747848e60e89"
+      }
+    }
   }
 }

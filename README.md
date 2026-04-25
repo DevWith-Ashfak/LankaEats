@@ -1,3 +1,31 @@
+New behavior:
+
+1. Expo Go (QR from Expo app):
+npm start
+or
+npm run start:go
+
+2. Development Build / Dev APK:
+npm run start:dev
+
+3. Android quick launch:
+Expo Go path: npm run android or npm run android:go
+Dev client path: npm run android:dev
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # 🍛 LankaEats — Sri Lankan Food Ordering App
 
 A complete full-stack mobile food ordering application built with **React Native (Expo)** + **Node.js/Express** + **MongoDB**.
