@@ -27,6 +27,7 @@ import CheckoutScreen from '../screens/CartScreens/CheckoutScreen';
 // Review Screens
 import ReviewScreen from '../screens/ReviewScreens/ReviewScreen';
 import AddReviewScreen from '../screens/ReviewScreens/AddReviewScreen';
+import EditReviewScreen from '../screens/ReviewScreens/EditReviewScreen';
 
 // Delivery Screens
 import DeliveryStatusScreen from '../screens/DeliveryScreens/DeliveryStatusScreen';
@@ -67,6 +68,7 @@ const HomeStack = () => (
     <Stack.Screen name="Checkout" component={CheckoutScreen} />
     <Stack.Screen name="Reviews" component={ReviewScreen} />
     <Stack.Screen name="AddReview" component={AddReviewScreen} />
+    <Stack.Screen name="EditReview" component={EditReviewScreen} />
     <Stack.Screen name="DeliveryStatus" component={DeliveryStatusScreen} />
   </Stack.Navigator>
 );

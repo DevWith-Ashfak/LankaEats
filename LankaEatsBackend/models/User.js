@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
+const { convertToSriLankanTime } = require('../utils/timezoneConverter');
 
 const userSchema = new mongoose.Schema(
   {
@@ -29,6 +30,14 @@ const userSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Convert timestamps to Sri Lankan time
+userSchema.methods.toJSON = function () {
+  const obj = this.toObject();
+  obj.createdAt = convertToSriLankanTime(obj.createdAt);
+  obj.updatedAt = convertToSriLankanTime(obj.updatedAt);
+  return obj;
+};
 
 // Hash password before saving
 userSchema.pre('save', async function (next) {

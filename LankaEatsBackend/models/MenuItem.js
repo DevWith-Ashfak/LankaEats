@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { convertToSriLankanTime } = require('../utils/timezoneConverter');
 
 const menuItemSchema = new mongoose.Schema(
   {
@@ -43,5 +44,13 @@ const menuItemSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+// Convert timestamps to Sri Lankan time
+menuItemSchema.methods.toJSON = function () {
+  const obj = this.toObject();
+  obj.createdAt = convertToSriLankanTime(obj.createdAt);
+  obj.updatedAt = convertToSriLankanTime(obj.updatedAt);
+  return obj;
+};
 
 module.exports = mongoose.model('MenuItem', menuItemSchema);

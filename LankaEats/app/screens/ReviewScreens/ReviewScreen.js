@@ -138,9 +138,22 @@ const ReviewScreen = ({ route, navigation }) => {
           <View style={styles.reviewWrapper}>
             <ReviewCard review={item} />
             {user && item.userId === user._id && (
-              <TouchableOpacity style={styles.deleteReviewBtn} onPress={() => handleDelete(item._id)}>
-                <Text style={styles.deleteReviewText}>Delete</Text>
-              </TouchableOpacity>
+              <View style={styles.actionButtons}>
+                <TouchableOpacity 
+                  style={styles.editReviewBtn} 
+                  onPress={() => navigation.navigate('EditReview', { 
+                    reviewId: item._id, 
+                    initialRating: item.rating, 
+                    initialComment: item.comment, 
+                    itemName 
+                  })}
+                >
+                  <Text style={styles.editReviewText}>Edit</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.deleteReviewBtn} onPress={() => handleDelete(item._id)}>
+                  <Text style={styles.deleteReviewText}>Delete</Text>
+                </TouchableOpacity>
+              </View>
             )}
           </View>
         )}
@@ -214,10 +227,19 @@ const styles = StyleSheet.create({
   addReviewText: { color: '#FFF', fontWeight: '800', fontSize: 15 },
   list: { paddingBottom: 30 },
   reviewWrapper: { paddingHorizontal: 16 },
-  deleteReviewBtn: {
-    alignSelf: 'flex-end',
+  actionButtons: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    gap: 16,
     marginTop: -4,
     marginBottom: 8,
+    paddingRight: 4,
+  },
+  editReviewBtn: {
+    padding: 4,
+  },
+  editReviewText: { color: COLORS.accent, fontSize: 12, fontWeight: '700' },
+  deleteReviewBtn: {
     padding: 4,
   },
   deleteReviewText: { color: COLORS.primary, fontSize: 12, fontWeight: '700' },
